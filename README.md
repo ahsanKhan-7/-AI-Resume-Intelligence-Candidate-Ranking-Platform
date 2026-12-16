@@ -59,7 +59,7 @@ flowchart TD
 - **UI:** Streamlit
 - **ML/NLP:** scikit-learn (TF-IDF), sentence-transformers (Sentence-BERT), XGBoost, SHAP
 - **PDF parsing:** pdfplumber
-- **LLM:** Google Gemini (`gemini-1.5-flash`)
+- **LLM:** Google Gemini (`gemini-3.5-flash` by default, set `GEMINI_MODEL` to change it)
 - **Storage:** `st.session_state` only — nothing touches disk, nothing persists after you close the tab 🔒
 - **Package manager:** `uv`
 
@@ -114,7 +114,14 @@ Opens automatically at `http://localhost:8501`. Upload a JD, throw some resumes 
 
 Everything lives in `st.session_state` for the duration of your browser session  no database, no saved files, no logs of who uploaded what. Close the tab, and it's gone. Refresh the page, and you start clean. This was a deliberate design choice, not a missing feature.
 
+One exception: if you add a Gemini API key, the job description, the candidate's name and the matched and missing skills are sent to Google to write the interview questions. Without a key, the app uses built-in fallback questions and nothing leaves your machine.
+
 ---
+
+## Known limits
+
+- The XGBoost model is trained on synthetic labels: a weighted sum of the same four features it receives (40% semantic, 15% TF-IDF, 30% skills, 15% experience). So it mostly learns that formula back, and SHAP explains the formula rather than anything learned about hiring.
+- The ranking has not been checked against real hiring decisions. Its accuracy is unmeasured.
 
 ## 🛣️ Ideas for going further
 
