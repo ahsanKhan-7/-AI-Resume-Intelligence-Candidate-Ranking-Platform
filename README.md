@@ -27,6 +27,33 @@ It's basically a tiny, honest version of what real ATS (Applicant Tracking Syste
 
 ---
 
+## 🏗️ Architecture
+
+The whole project in one picture:
+
+```mermaid
+flowchart TD
+    JD(["Job description"]) --> P["Extract text<br/>pdfplumber"]
+    CV(["Resumes, PDF"]) --> P
+    P --> F1["Semantic similarity<br/>Sentence-BERT"]
+    P --> F2["Lexical similarity<br/>TF-IDF + cosine"]
+    P --> F3["Skills match %<br/>skills_list.json"]
+    P --> F4["Experience score<br/>years found"]
+    F1 & F2 & F3 & F4 --> X["XGBoost regressor<br/>trained on a transparent weighted score"]
+    X --> R["Ranked shortlist, 0 to 100"]
+    X --> S["SHAP<br/>why this score"]
+    R --> M["Matched and missing skills"]
+    R --> Q{"Gemini key set?"}
+    Q -- yes --> G["AI interview questions"]
+    Q -- no --> T["Template questions"]
+```
+
+| File | Responsibility |
+|---|---|
+| `app.py` | Streamlit dashboard: upload, rank, inspect candidates |
+| `core.py` | Extraction, features, XGBoost, SHAP, interview questions |
+| `skills_list.json` | Skills dictionary used for matching |
+
 ## 🧱 Tech Stack
 
 - **UI:** Streamlit
