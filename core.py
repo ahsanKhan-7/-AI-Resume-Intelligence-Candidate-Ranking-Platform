@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -13,7 +14,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 SKILLS_LIST_PATH = Path(__file__).resolve().parent / "skills_list.json"
 SENTENCE_BERT_MODEL_NAME = "all-MiniLM-L6-v2"
-GEMINI_MODEL_NAME = "gemini-1.5-flash"
+# gemini-1.5-flash is retired; override with GEMINI_MODEL if your key has a different model.
+GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 
 WEIGHT_SEMANTIC_SIMILARITY = 0.40
