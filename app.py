@@ -40,7 +40,9 @@ page = st.sidebar.radio(
 
 with st.sidebar.expander("🔒 Privacy note"):
     st.caption(
-     
+        "Resumes and the job description stay in this browser session and are not saved to disk. "
+        "If you add a Gemini API key, the job description, candidate name and skill lists are sent "
+        "to Google to write interview questions."
     )
     if st.button("🗑️ Clear all session data now"):
         for key in defaults:
